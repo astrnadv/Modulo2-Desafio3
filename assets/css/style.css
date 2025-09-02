@@ -1,0 +1,229 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/*
+INVESTIGAR
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+
+*/
+
+.contenedor-principal {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: 70px auto 1fr auto;
+  grid-template-areas:
+    "header "
+    "filtros"
+    "main"
+    "footer";
+}
+
+header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #242424;
+  color: white;
+  padding: 0 1rem;
+  height: 70px;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo {
+  font-size: large;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+}
+
+.menu {
+  display: none;
+  list-style: none;
+  gap: 1rem;
+}
+
+.hamburguesa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/*Filtros*/
+
+aside {
+  grid-area: filtros;
+  padding: 1rem;
+  background: #f2f2f2;
+  border-bottom: 1px solid #ddd;
+}
+
+aside h2 {
+  margin-bottom: 0.5rem;
+}
+
+aside select {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  background: white;
+}
+
+/*Main y cards*/
+
+main {
+  grid-area: main;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  overflow: auto;
+  align-content: start;
+}
+
+.card {
+  background-color: #00263a;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 1rem;
+  height: max-content;
+}
+
+.card img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.card h3 {
+  color: #ccc;
+  margin: 0.75rem;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.card button {
+  margin-top: auto;
+  width: 50%;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 5px;
+  background-color: #2ea978;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.card button:hover {
+  background-color: #155139;
+  color: #ebedde;
+}
+
+/* FOOTER */
+
+footer {
+  grid-area: footer;
+  text-align: center;
+  padding: 1rem;
+  background: #242424;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+footer .social {
+  margin-bottom: 0.5rem;
+}
+
+footer .social a {
+  margin: 0 8px;
+  font-size: 1.5rem;
+  color: white;
+  text-decoration: none;
+}
+
+footer .social a:hover {
+  color: #2ea978;
+}
+
+
+/*DESKTOP*/
+
+@media(min-width: 576px) {
+
+  .contenedor-principal {
+    height: 100dvh;
+    grid-template-columns: 250px auto;
+     grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "header filtros"
+      "header main"
+      "footer main";
+    overflow: hidden;
+  }
+
+  header {
+    flex-direction: column;
+    height: auto;
+    padding: 1rem;
+    align-items: start;
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+
+  header h1 {
+    font-size: x-large;
+  }
+
+  .hamburguesa {
+    display: none;
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: column;
+  }
+
+  main {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  footer {
+    align-self: end;
+  }
+
+  aside {
+    height: auto;
+    overflow: hidden;
+    font-size: small;
+  }
+
+
+}
